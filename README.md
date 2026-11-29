@@ -18,6 +18,7 @@ npx playwright show-report
 
 # API tests (from the repo root)
 npx newman run postman/restful-booker.postman_collection.json
+npx newman run postman/booking-validation.postman_collection.json   # negative checks, expected to fail (known 500 bug)
 ```
 
 CI (`.github/workflows/qa.yml`) runs both on push and uploads the Playwright HTML report as an artifact.

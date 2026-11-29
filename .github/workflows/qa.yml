@@ -34,3 +34,15 @@ jobs:
         with:
           node-version: lts/*
       - run: npx --yes newman@6.2.3 run postman/restful-booker.postman_collection.json
+
+  # Known bug: invalid booking input returns 500, not 400. Kept non-blocking so it reports without turning CI red.
+  booking-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+      - run: npx --yes newman@6.2.3 run postman/booking-validation.postman_collection.json --delay-request 300
