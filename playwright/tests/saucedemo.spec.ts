@@ -27,6 +27,9 @@ test('TC-LOGIN-04: Locked-out user cannot log in and sees a clear error', async 
   await expect(login.error()).toBeVisible();
   await expect(login.error()).toHaveText('Epic sadface: Sorry, this user has been locked out.');
   await expect(page).not.toHaveURL(/inventory\.html/);
+  await page.goto('/inventory.html');
+  await expect(page.getByTestId('login-button')).toBeVisible();
+  await expect(page.getByTestId('inventory-list')).toHaveCount(0);
 });
 
 test('TC-SESS-01: Opening the inventory URL while logged out returns to login', async ({ page }) => {
@@ -45,6 +48,9 @@ test('TC-CART-01: Adding one product sets the cart badge to 1', async ({ page })
   await expect(inventory.cartBadge()).toHaveCount(0);
   await inventory.addToCart('sauce-labs-backpack');
   await expect(inventory.cartBadge()).toHaveText('1');
+  await page.getByTestId('shopping-cart-link').click();
+  await expect(page.getByTestId('inventory-item-name')).toHaveText(['Sauce Labs Backpack']);
+  await expect(page.getByTestId('item-quantity')).toHaveText('1');
 });
 
 test('TC-SORT-01: Sort by price, low to high', async ({ page }) => {

@@ -8,10 +8,10 @@ A personal QA practice portfolio built on public demo sites ([SauceDemo](https:/
 Requires Node.js 20+.
 
 ```bash
-# UI tests (Chromium + Firefox)
+# UI tests (Chromium, Firefox, Edge)
 cd playwright
 npm ci
-npx playwright install chromium firefox
+npx playwright install chromium firefox msedge
 npx playwright test
 npx playwright show-report
 
