@@ -43,26 +43,30 @@ Host PC for the emulator: Windows 11 Home 10.0.26200, AMD Ryzen 5 7600X, 32 GB R
 
 ## Test case results
 
-Cases come from the "Domain Test Cases" tab of the project's Google Sheet. All runs below were on 30 November 2026.
+Cases come from the "Domain Test Cases" tab of the project's Google Sheet, and Priority is each case's priority there. All runs below were on 30 November 2026.
 
-| ID | Test case | Result | Bugs / reason |
-| --- | --- | --- | --- |
-| TC-RES-01 | Install and first launch | Pass | Opened on Schedule in 3.5 s; no permission prompts |
-| TC-RES-02 | Browse the event schedule | Pass | Sessions in time order with venue and status; detail opens. SF-08 seen |
-| TC-RES-03 | Times in venue and device time zone | Fail | [SF-10](#sf-10) |
-| TC-RES-04 | Search for an athlete or team | Fail | [SF-09](#sf-09), [SF-11](#sf-11) |
-| TC-RES-05 | Live results while an event is running | Blocked | The Games ended on 26 September 2026; no event is live |
-| TC-RES-06 | Final results and medal standings | Pass | Men's 10,000 m final is marked Official; winner matches the press. SF-08 seen |
-| TC-RES-07 | Follow a favourite athlete and get a notification | Blocked | No events left to follow; the app declares no notification permission |
-| TC-RES-08 | Poor or no network | Pass | No crash; shows a loading error, retries, and loads once the network is back (works as intended) |
-| TC-RES-09 | Large text and screen reader | Fail | [SF-02](#sf-02), [SF-07](#sf-07) |
-| TC-RES-10 | Language switch | Fail | [SF-12](#sf-12) |
-| TC-TIM-01 | Finish time appears quickly after a finish | Blocked | Needs a live timed event |
-| TC-TIM-02 | Same time shown everywhere | Blocked | Needs the TV graphic and venue screen during a live event |
-| TC-TIM-03 | Ties and equal times | Pass | Checked on the results website (same data as the app) |
-| TC-TIM-04 | Status codes such as DNF, DNS, DSQ | Pass | DNF shown with no rank, below finishers, with a legend |
-| TC-TV-01 to TC-TV-04 | TV results graphic | Blocked | Need the live broadcast; replays were not checked |
-| TC-ACC-01, TC-ACC-02 | Venue access control | Blocked | Need your own ticket at a venue; the Games are over |
+| ID | Test case | Priority | Result | Bugs / reason |
+| --- | --- | --- | --- | --- |
+| TC-RES-01 | Install and first launch | High | Pass | Opened on Schedule in 3.5 s; no permission prompts |
+| TC-RES-02 | Browse the event schedule | High | Pass | Sessions in time order with venue and status; detail opens. SF-08 seen |
+| TC-RES-03 | Times in venue and device time zone | Medium | Fail | [SF-10](#sf-10) |
+| TC-RES-04 | Search for an athlete or team | Medium | Fail | [SF-09](#sf-09), [SF-11](#sf-11) |
+| TC-RES-05 | Live results while an event is running | High | Blocked | The Games ended on 26 September 2026; no event is live |
+| TC-RES-06 | Final results and medal standings | High | Pass | Men's 10,000 m final is marked Official; winner matches the press. SF-08 seen |
+| TC-RES-07 | Follow a favourite athlete and get a notification | Medium | Blocked | No events left to follow; the app declares no notification permission |
+| TC-RES-08 | Poor or no network | High | Pass | No crash; shows a loading error, retries, and loads once the network is back (works as intended) |
+| TC-RES-09 | Large text and screen reader | Medium | Fail | [SF-02](#sf-02), [SF-07](#sf-07) |
+| TC-RES-10 | Language switch | Low | Fail | [SF-12](#sf-12) |
+| TC-TIM-01 | Finish time appears quickly after a finish | High | Blocked | Needs a live timed event |
+| TC-TIM-02 | Same time shown everywhere | High | Blocked | Needs the TV graphic and venue screen during a live event |
+| TC-TIM-03 | Ties and equal times | Medium | Pass | Checked on the results website (same data as the app) |
+| TC-TIM-04 | Status codes such as DNF, DNS, DSQ | Medium | Pass | DNF shown with no rank, below finishers, with a legend |
+| TC-TV-01 | TV graphic matches the official result | High | Blocked | Needs the live broadcast; replays were not checked |
+| TC-TV-02 | Long names and special characters on the graphic | Medium | Blocked | Needs the live broadcast; replays were not checked |
+| TC-TV-03 | Graphic readable on a phone and a TV | Low | Blocked | Needs the live broadcast; replays were not checked |
+| TC-TV-04 | Graphic updates when a result changes | Medium | Blocked | Needs the live broadcast at the moment a result is corrected |
+| TC-ACC-01 | Entering the venue with a valid ticket or badge | High | Blocked | Needs your own ticket at a venue; the Games are over |
+| TC-ACC-02 | Re-entry and the fan's experience of a refused scan | Medium | Blocked | Needs your own ticket at a venue; the Games are over |
 
 ## Bugs
 
