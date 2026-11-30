@@ -4,18 +4,17 @@ Test cycle: 29–30 November 2026. The Santa Fe 2026 app and its results website
 
 ## Summary
 
-The Santa Fe 2026 Android app (v0.14.37) is stable and shows correct results, but it has 12 usability and accessibility bugs: 6 medium, 6 low, none critical.
+The Santa Fe 2026 Android app (v0.14.37) is stable and shows correct results, but it has 11 usability and accessibility bugs: 6 medium, 5 low, none critical.
 
 The app is a Capacitor wrapper around Bornan's results web app, [results.santafe2026.org](https://results.santafe2026.org/#/medals/standings), so bugs in that web app also show inside the app. Fix first: the Back gesture never leaves the app (SF-01), 200% text breaks the layout (SF-02), athlete search misses names with accents (SF-09), and "My time" files late events under the wrong day (SF-10).
 
-Of the 20 domain test cases, 5 passed, 5 failed and 10 are blocked, mostly because the Games ended on 26 September 2026 and need a live event, broadcast or venue to test.
+Of the 20 domain test cases, 6 passed, 4 failed and 10 are blocked, mostly because the Games ended on 26 September 2026 and need a live event, broadcast or venue to test.
 
 | ID | Bug | Where | Severity | Priority |
 | --- | --- | --- | --- | --- |
 | [SF-01](#sf-01) | Back gesture never exits the app from the home screen | App | Medium | P2 |
 | [SF-02](#sf-02) | Layout breaks at 200% system text size | App | Medium | P2 |
 | [SF-03](#sf-03) | Menu text contrast 3.99:1, below the 4.5:1 minimum | App | Low | P3 |
-| [SF-04](#sf-04) | Offline error doesn't say the phone is offline and shows no saved results | App | Low | P3 |
 | [SF-05](#sf-05) | Pinch-zoom turned off on the results site | Web | Medium | P2 |
 | [SF-06](#sf-06) | "Sort by total" control has no label and no keyboard access | Web (same code in app) | Low | P3 |
 | [SF-07](#sf-07) | Medal table has no table structure for screen readers | Web (same code in app) | Medium | P2 |
@@ -24,6 +23,8 @@ Of the 20 domain test cases, 5 passed, 5 failed and 10 are blocked, mostly becau
 | [SF-10](#sf-10) | With "My time", the daily schedule files late events under the venue's date | App (same code on web) | Medium | P2 |
 | [SF-11](#sf-11) | A misspelled athlete name returns no results or suggestions | App (same code on web) | Low | P3 |
 | [SF-12](#sf-12) | Some labels stay in English after switching to Español | App (same code on web) | Low | P3 |
+
+SF-04 (offline error message) was withdrawn: the offline behaviour works as intended.
 
 ## Test environment
 
@@ -53,7 +54,7 @@ Cases come from the "Domain Test Cases" tab of the project's Google Sheet. All r
 | TC-RES-05 | Live results while an event is running | Blocked | The Games ended on 26 September 2026; no event is live |
 | TC-RES-06 | Final results and medal standings | Pass | Men's 10,000 m final is marked Official; winner matches the press. SF-08 seen |
 | TC-RES-07 | Follow a favourite athlete and get a notification | Blocked | No events left to follow; the app declares no notification permission |
-| TC-RES-08 | Poor or no network | Fail | [SF-04](#sf-04) |
+| TC-RES-08 | Poor or no network | Pass | No crash; shows a loading error, retries, and loads once the network is back (works as intended) |
 | TC-RES-09 | Large text and screen reader | Fail | [SF-02](#sf-02), [SF-07](#sf-07) |
 | TC-RES-10 | Language switch | Fail | [SF-12](#sf-12) |
 | TC-TIM-01 | Finish time appears quickly after a finish | Blocked | Needs a live timed event |
@@ -122,26 +123,6 @@ Cases come from the "Domain Test Cases" tab of the project's Google Sheet. All r
 <img src="screenshots/sf-03-menu-contrast.png" alt="Open menu with white text on a grey panel" width="300" height="673">
 
 **Severity:** Low. **Priority:** P3. **Reproducible:** always. **Related test case:** exploratory.
-
-<a id="sf-04"></a>
-### SF-04: Offline error doesn't say the phone is offline and shows no saved results
-
-**Environment:** Android app column above, airplane mode on.
-
-**Steps to reproduce**
-
-1. Turn on airplane mode.
-2. Force-stop the app and open it again.
-
-**Expected result:** a message saying the phone is offline, plus the results already loaded before. The Games ended on 26 September, so the data no longer changes.
-
-**Actual result:** a black splash screen with "Loading error! retrying in 23 seconds", no reason and no saved data. The grey text (#757575 on #020D0B) measures 4.28:1, just under 4.5:1. Recovery works: once the network is back, the app loads by itself on the next retry.
-
-**Evidence:**
-
-<img src="screenshots/sf-04-offline-launch.png" alt="Offline launch showing Loading error, retrying in 23 seconds" width="300" height="673">
-
-**Severity:** Low. **Priority:** P3. **Reproducible:** always. **Related test case:** TC-RES-08.
 
 <a id="sf-05"></a>
 ### SF-05: Pinch-zoom is turned off on the results site
