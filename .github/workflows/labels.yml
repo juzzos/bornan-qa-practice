@@ -1,0 +1,27 @@
+name: Sync labels
+
+# Creates the bug-tracking labels. Runs only when this file changes.
+on:
+  push:
+    paths: ['.github/workflows/labels.yml']
+
+permissions:
+  issues: write
+
+jobs:
+  labels:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - run: |
+          gh label create "bug"              --color d73a4a --description "Something isn't working" --force
+          gh label create "severity: critical" --color b60205 --description "Blocks core use, no workaround" --force
+          gh label create "severity: high"   --color d93f0b --description "Major function broken" --force
+          gh label create "severity: medium" --color fbca04 --description "Partial loss, workaround exists" --force
+          gh label create "severity: low"    --color c2e0c6 --description "Cosmetic or minor" --force
+          gh label create "priority: P1"     --color 5319e7 --description "Fix now" --force
+          gh label create "priority: P2"     --color 8a63d2 --description "Fix this sprint" --force
+          gh label create "priority: P3"     --color c5b8e8 --description "Fix when possible" --force
+          gh label list
