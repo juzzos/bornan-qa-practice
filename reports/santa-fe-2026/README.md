@@ -99,7 +99,7 @@ Cases come from the "Domain Test Cases" tab of the project's Google Sheet. All r
 
 **Evidence:**
 
-<img src="screenshots/sf-02-200-percent-text.png" alt="Schedule at 200% text size with clipped date cards" width="300">
+<img src="screenshots/sf-02-200-percent-text.png" alt="Schedule at 200% text size with clipped date cards" width="300" height="673">
 
 **Severity:** Medium. **Priority:** P2. **Reproducible:** always. **Related test case:** TC-RES-09.
 
@@ -119,7 +119,7 @@ Cases come from the "Domain Test Cases" tab of the project's Google Sheet. All r
 
 **Evidence:**
 
-<img src="screenshots/sf-03-menu-contrast.png" alt="Open menu with white text on a grey panel" width="300">
+<img src="screenshots/sf-03-menu-contrast.png" alt="Open menu with white text on a grey panel" width="300" height="673">
 
 **Severity:** Low. **Priority:** P3. **Reproducible:** always. **Related test case:** exploratory.
 
@@ -139,7 +139,7 @@ Cases come from the "Domain Test Cases" tab of the project's Google Sheet. All r
 
 **Evidence:**
 
-<img src="screenshots/sf-04-offline-launch.png" alt="Offline launch showing Loading error, retrying in 23 seconds" width="300">
+<img src="screenshots/sf-04-offline-launch.png" alt="Offline launch showing Loading error, retrying in 23 seconds" width="300" height="673">
 
 **Severity:** Low. **Priority:** P3. **Reproducible:** always. **Related test case:** TC-RES-08.
 
@@ -207,7 +207,7 @@ Cases come from the "Domain Test Cases" tab of the project's Google Sheet. All r
 
 **Evidence:**
 
-<img src="screenshots/sf-08-back-button-covers-rank.png" alt="Medal standings with the back button covering Paraguay's rank" width="300">
+<img src="screenshots/sf-08-back-button-covers-rank.png" alt="Medal standings with the back button covering Paraguay's rank" width="300" height="673">
 
 **Severity:** Low. **Priority:** P3. **Reproducible:** always. **Related test case:** TC-RES-02, TC-RES-06.
 
@@ -229,7 +229,7 @@ Cases come from the "Domain Test Cases" tab of the project's Google Sheet. All r
 
 **Evidence:**
 
-<img src="screenshots/sf-09-search-abaroa.png" alt="Search Abaroa finds ABAROA César" width="300"> <img src="screenshots/sf-09-search-abaroa-cesar-no-results.png" alt="Search Abaroa Cesar returns no results" width="300">
+<img src="screenshots/sf-09-search-abaroa.png" alt="Search Abaroa finds ABAROA César" width="300" height="673"> <img src="screenshots/sf-09-search-abaroa-cesar-no-results.png" alt="Search Abaroa Cesar returns no results" width="300" height="673">
 
 **Severity:** Medium. **Priority:** P2. **Reproducible:** always. **Related test case:** TC-RES-04.
 
@@ -251,7 +251,7 @@ Cases come from the "Domain Test Cases" tab of the project's Google Sheet. All r
 
 **Evidence:**
 
-<img src="screenshots/sf-10-my-time-list-25-sep.png" alt="Daily list for 25 Sep showing 04:13 to 04:39 matches" width="300"> <img src="screenshots/sf-10-my-time-detail-26-sep.png" alt="Match detail showing Sep 26, 04:39" width="300">
+<img src="screenshots/sf-10-my-time-list-25-sep.png" alt="Daily list for 25 Sep showing 04:13 to 04:39 matches" width="300" height="673"> <img src="screenshots/sf-10-my-time-detail-26-sep.png" alt="Match detail showing Sep 26, 04:39" width="300" height="673">
 
 **Severity:** Medium. **Priority:** P2. **Reproducible:** always. **Related test case:** TC-RES-03.
 
@@ -272,7 +272,7 @@ Cases come from the "Domain Test Cases" tab of the project's Google Sheet. All r
 
 **Evidence:**
 
-<img src="screenshots/sf-11-misspelled-no-results.png" alt="Search Catrofee returns no results" width="300">
+<img src="screenshots/sf-11-misspelled-no-results.png" alt="Search Catrofee returns no results" width="300" height="673">
 
 **Severity:** Low. **Priority:** P3. **Reproducible:** always. **Related test case:** TC-RES-04.
 
@@ -292,7 +292,7 @@ Cases come from the "Domain Test Cases" tab of the project's Google Sheet. All r
 
 **Evidence:**
 
-<img src="screenshots/sf-12-spanish-menu.png" alt="Spanish menu with OFF and Tickets in English" width="300">
+<img src="screenshots/sf-12-spanish-menu.png" alt="Spanish menu with OFF and Tickets in English" width="300" height="673">
 
 **Severity:** Low. **Priority:** P3. **Reproducible:** always. **Related test case:** TC-RES-10.
 
